@@ -548,6 +548,15 @@ html[lang="zh-CN"] body {
   border-radius: clamp(.6rem, 1vw, 1.2rem);
 }
 
+.report-deck__figure > img,
+.report-project-detail > img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: clamp(.65rem, 1.3vw, 2rem);
+}
+
 .report-spread__copy h2 {
   margin: 0;
   font-size: clamp(1.9rem, 4vw, 4.5rem);
@@ -795,37 +804,34 @@ html[lang="zh-CN"] body {
 
 .report-deck--supply .report-deck__figure img {
   max-height: calc(min(66svh, 48rem) - 5rem);
-  border-radius: .65rem;
 }
 
 .report-deck--supply .report-deck__progress li {
   position: relative;
   margin-block: .28rem;
   border-inline-start: 0;
-  border-radius: 0 .6rem .6rem 0;
+  border-block-end: 1px solid #ffffff18;
   padding-inline-start: 1.1rem;
   padding-inline-end: .8rem;
 }
 
-.report-deck--supply .report-deck__progress li::before,
-.report-deck--supply .report-deck__progress li:has([aria-current])::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: .3rem;
-  height: 100%;
-  background: repeating-linear-gradient(to bottom, #fff5 0 1px, transparent 1px 8px);
+.report-deck--supply .report-deck__progress li:has(> a[aria-current]) {
+  background: #272727;
+  border-radius: .45rem;
+}
+
+.report-deck--supply .report-deck__progress li:is(:has(> a[aria-current]), :has(+ li > a[aria-current])) {
+  border-block-end-color: transparent;
+}
+
+.report-deck--supply .report-deck__progress li:has(> a[aria-current])::before {
+  --filled: max(12%, var(--case-progress, 0%));
+  inset: .4rem auto .4rem .3rem;
+  width: .32rem;
+  height: auto;
+  background: linear-gradient(to bottom, #dfdfda 0 var(--filled), #ffffff50 0);
+  mask-image: repeating-linear-gradient(to bottom, #000 0 1px, transparent 1px 7px);
   pointer-events: none;
-}
-
-.report-deck--supply .report-deck__progress li:has([aria-current])::after {
-  width: .55rem;
-  height: max(10%, var(--case-progress, 0%));
-  background: repeating-linear-gradient(to bottom, #fff 0 1px, transparent 1px 8px);
-}
-
-.report-deck--supply .report-deck__progress li:has([aria-current]) {
-  background: #292929;
 }
 
 @media (max-width: 760px) {
