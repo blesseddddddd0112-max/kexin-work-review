@@ -899,6 +899,13 @@ html[lang="zh-CN"] body {
   transition: opacity .32s ease;
 }
 
+.review-directory-previews > .review-directory-intro {
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  border-radius: inherit;
+}
+
 @media (width <= 768px) {
   .review-directory-previews {
     inset: auto var(--layout-margin) 5svh;
@@ -1072,6 +1079,10 @@ html[lang="zh-CN"] body {
 
 #directory .categories__item:nth-child(2) .categories__name {
   font-size: .77em;
+}
+
+#directory .categories__arrow {
+  translate: 0 -.035em;
 }
 
 /* Show native mobile frames in slim, layered device shells. */
