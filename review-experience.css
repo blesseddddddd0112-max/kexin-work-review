@@ -889,21 +889,15 @@ html[lang="zh-CN"] body {
   pointer-events: none;
 }
 
-.review-directory-previews > img {
+.review-directory-previews > .review-directory-poster {
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: opacity .32s ease;
-}
-
-.review-directory-previews > .review-directory-intro {
   inset: 6%;
+  display: block;
   width: 88%;
   height: 88%;
   border-radius: inherit;
+  object-fit: contain;
+  transition: opacity .32s ease;
 }
 
 @media (width <= 768px) {
@@ -927,19 +921,9 @@ html[lang="zh-CN"] body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .review-directory-previews > img {
+  .review-directory-previews > .review-directory-poster {
     transition: none;
   }
-}
-
-.report-deck__marker[data-has-cover]:not(:last-child) {
-  min-height: 76svh;
-}
-
-.report-deck__figure:has(.report-project-cover):not([hidden]) {
-  display: grid;
-  align-items: center;
-  padding: 0;
 }
 
 .report-project-cover,
@@ -1041,32 +1025,6 @@ html[lang="zh-CN"] body {
   }
 }
 
-.review-directory-title {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  align-content: end;
-  gap: .55em;
-  padding: 8%;
-  background: radial-gradient(ellipse at 88% 80%, #203e72, transparent 65%), linear-gradient(145deg,#050810,#111928);
-  color: #f4f5f4;
-  container-type: inline-size;
-  transition: opacity .32s ease;
-}
-
-.review-directory-title strong {
-  font-size: clamp(1.5rem, 11cqw, 5.5rem);
-  line-height: 1;
-  letter-spacing: -.06em;
-  font-weight: 600;
-}
-
-.review-directory-title span { color: #bfcee5; font-size: clamp(.75rem, 3cqw, 1.1rem); }
-
-@media (prefers-reduced-motion: reduce) {
-  .review-directory-title { transition: none; }
-}
-
 .review-directory-projects {
   position: absolute;
   inset: 0;
@@ -1155,18 +1113,27 @@ html[lang="zh-CN"] body {
 
 .review-directory-projects {
   container-type: inline-size;
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
 }
 
 .review-directory-previews:has(.review-directory-projects) {
   background: transparent;
 }
 
+@media (width > 768px) and (prefers-reduced-motion: no-preference) {
+  .review-directory-previews:has(.review-directory-drum-card) {
+    overflow: visible;
+  }
+  .review-directory-projects {
+    inset-block: -16%;
+  }
+}
+
 .review-directory-drum-card {
   position: absolute;
-  top: 58%;
-  left: 50%;
-  width: 44%;
+  top: 50%;
+  left: 47%;
+  width: 55%;
   aspect-ratio: 16 / 9;
   translate: -50% -50%;
   border-radius: clamp(7px, .85vw, 15px);
@@ -1191,6 +1158,15 @@ html[lang="zh-CN"] body {
   background: #080a0e;
   opacity: var(--directory-shade, 0);
   pointer-events: none;
+}
+
+@media (width <= 768px) {
+  .review-directory-projects {
+    --directory-arc-travel: .85;
+  }
+  .review-directory-drum-card {
+    width: 48%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

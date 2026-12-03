@@ -58,8 +58,8 @@ export function directoryArrival(pick) {
 const directoryCovers = [...supply, ...creation].flatMap(({ id }) => covers[id] ? [id] : []);
 
 const directoryCoverMarkup = directoryCovers.map(id => projectCover(id));
-const arcStep = .53;
-const arcEdge = 2.65;
+const arcStep = .54;
+const arcEdge = 2.55;
 const directoryEase = value => {
   const t = Math.min(1, Math.max(0, value));
   return t * t * (3 - 2 * t);
@@ -80,20 +80,20 @@ export function projectDirectoryFrames(progress, reducedMotion) {
     if (reducedMotion) return index === current ? [{ index, html, active: true, style: { transform: 'none' } }] : [];
     if (distance >= arcEdge) return [];
 
-    // Every cover moves on the same front arc. The far ends rise into the background.
+    // Every cover follows the same vertical arc and recedes at the ends.
     const angle = offset * arcStep;
     const facing = Math.cos(angle);
     const depth = 1 - facing;
-    const x = Math.sin(angle) * (64 + 17 * facing ** 4);
-    const y = depth * -43;
-    const z = depth * -66;
+    const x = depth * 26;
+    const y = Math.sin(angle) * (44 + 16 * facing ** 4);
+    const z = depth * -60;
     return [{
       index, html, active: index === current,
       style: {
         zIndex: 100 - Math.round(distance * 50),
         '--directory-shade': depth * .28,
         opacity: 1 - directoryEase((distance - 1.85) / (arcEdge - 1.85)),
-        transform: `perspective(108cqw) translate3d(${x}cqw, ${y}cqw, ${z}cqw) rotateY(${angle * .78}rad) rotateZ(${-angle * .24}rad)`,
+        transform: `perspective(108cqw) translate3d(${x}cqw, calc(${y}cqw * var(--directory-arc-travel, 1)), ${z}cqw) rotateX(${-angle * .88}rad) rotateY(${depth * -.34}rad)`,
       },
     }];
   });
