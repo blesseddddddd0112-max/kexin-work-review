@@ -1,4 +1,4 @@
-import { initReviewChapters } from './review-chapters.js';
+import { initReviewChapters } from './review-chapters.js?v=0461c1db75b1';
 
 document.documentElement.classList.add('is-work-review');
 document.body.id = 'top';

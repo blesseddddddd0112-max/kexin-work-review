@@ -49,7 +49,7 @@ function projectDeck(id, title, cases) {
         <ol class="report-deck__progress">
           ${cases.map(({ id, name, copy }, index) => `<li>
             <a href="#${id}"${index ? '' : ' aria-current="step"'}>${name}</a>
-            <p${index ? ' hidden' : ''}>${copy}</p>
+            <div class="report-deck__description"${index ? ' inert' : ''}><p>${copy}</p></div>
           </li>`).join('')}
         </ol>
         ${documentLink}
@@ -80,7 +80,9 @@ function connectScrollMotion(root, preference) {
     markers: [...deck.querySelectorAll('.report-deck__marker')],
     links: [...deck.querySelectorAll('.report-deck__progress a')],
     figures: [...deck.querySelectorAll('.report-deck__figure')],
-    copy: [...deck.querySelectorAll('.report-deck__progress p')],
+    copy: [...deck.querySelectorAll('.report-deck__description')],
+    hoverList: deck.querySelector('.report-deck--supply .report-deck__progress'),
+    hovered: null,
     current: 0,
     animations: [],
   }));
@@ -100,7 +102,7 @@ function connectScrollMotion(root, preference) {
       figure.hidden = !active && !leaving;
       figure.classList.toggle('is-leaving', leaving);
       figure.toggleAttribute('inert', !active);
-      deck.copy[index].hidden = !active;
+      deck.copy[index].toggleAttribute('inert', !active);
     });
     if (!animate) return;
 
@@ -147,11 +149,11 @@ function connectScrollMotion(root, preference) {
     }
     for (const deck of decks) {
       const positions = deck.markers.map(marker => marker.getBoundingClientRect().top);
-      const current = Math.max(0, positions.findLastIndex(top => top <= switchLine));
+      const current = deck.hovered ?? Math.max(0, positions.findLastIndex(top => top <= switchLine));
       if (deck.current !== current) selectCase(deck, current, animate);
       const next = positions[current + 1];
       const length = next == null ? height * .65 : next - positions[current];
-      const progress = clamp((switchLine - positions[current]) / Math.max(1, length));
+      const progress = deck.hovered === null ? clamp((switchLine - positions[current]) / Math.max(1, length)) : 1;
       deck.links[current].parentElement.style.setProperty('--case-progress', `${progress * 100}%`);
     }
   }
@@ -166,7 +168,21 @@ function connectScrollMotion(root, preference) {
     });
   }
 
-  window.addEventListener('scroll', queueUpdate, { passive: true });
+  for (const deck of decks) {
+    deck.hoverList?.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      const link = event.target.closest('li')?.querySelector('a');
+      const index = deck.links.indexOf(link);
+      if (index < 0 || index === deck.current) return;
+      deck.hovered = index;
+      queueUpdate();
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    for (const deck of decks) deck.hovered = null;
+    queueUpdate();
+  }, { passive: true });
   window.addEventListener('resize', queueUpdate);
   preference.addEventListener('change', queueUpdate);
   update();
