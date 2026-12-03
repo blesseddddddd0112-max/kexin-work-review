@@ -1035,8 +1035,8 @@ html[lang="zh-CN"] body {
   border-radius: inherit;
 }
 
-#directory .categories__item:nth-child(2) .categories__name {
-  font-size: .77em;
+#directory .categories__rows {
+  font-size: .74em;
 }
 
 #directory .categories__arrow {
