@@ -58,22 +58,39 @@ export function directoryArrival(pick) {
 const directoryCovers = [...supply, ...creation].flatMap(({ id }) => covers[id] ? [id] : []);
 
 const directoryCoverMarkup = directoryCovers.map(id => projectCover(id));
-const drumStep = .97;
-const drumRadius = .5 / Math.tan(drumStep / 2);
+const drumStep = 1.12;
+const drumRadius = .52 / Math.tan(drumStep / 2);
+const directoryEase = value => {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+};
+
+export function directoryProjectOpacity(pick, reducedMotion) {
+  if (reducedMotion) return Number(pick >= 2 && pick < 4);
+  return directoryEase((pick - 1.92) / .21) * directoryEase((4.14 - pick) / .22);
+}
 
 export function projectDirectoryFrames(progress, reducedMotion) {
   const last = directoryCoverMarkup.length - 1;
-  const position = Math.min(last, Math.max(0, progress * directoryCoverMarkup.length - .5));
+  const travel = Math.min(last, Math.max(0, progress * directoryCoverMarkup.length - .5));
+  const stop = Math.floor(travel);
+  const fraction = travel - stop;
+  // Keep moving with the wheel, but spend more of each interval facing the reader.
+  const position = stop + .28 * fraction + .72 * directoryEase(fraction);
   const current = Math.round(position);
   return directoryCoverMarkup.flatMap((html, index) => {
     const offset = index - position;
-    if (Math.abs(offset) > (reducedMotion ? 1 : 1.55) || (reducedMotion && index !== current)) return [];
+    const distance = Math.abs(offset);
+    if (reducedMotion ? index !== current : distance > Math.PI / (2 * drumStep)) return [];
     const angle = reducedMotion ? 0 : offset * drumStep;
+    const away = reducedMotion ? 0 : directoryEase(distance);
     return [{
       index, html, active: index === current,
       style: {
-        zIndex: 10 - Math.round(Math.abs(offset) * 5),
-        transform: `translateY(${Math.sin(angle) * drumRadius * 100}%) translateZ(${(Math.cos(angle) - 1) * drumRadius * 56.25}cqw) rotateX(${-angle}rad)`,
+        zIndex: 100 - Math.round(distance * 50),
+        '--directory-shade': away * .54,
+        opacity: reducedMotion ? 1 : 1 - directoryEase((distance - .95) / .45),
+        transform: reducedMotion ? 'none' : `perspective(88cqw) translateY(${Math.sin(angle) * drumRadius * 100}%) translateZ(${(Math.cos(angle) - 1) * drumRadius * 51.75}cqw) rotateX(${-angle}rad)`,
       },
     }];
   });

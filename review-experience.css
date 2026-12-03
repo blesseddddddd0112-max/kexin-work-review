@@ -908,6 +908,17 @@ html[lang="zh-CN"] body {
   }
 }
 
+@media (width <= 640px) and (aspect-ratio <= 1) {
+  .review-directory-previews {
+    --preview-room: max(7.5rem, 100svh - 25.3125rem);
+    inset-block: calc(1.125rem + var(--preview-room) / 2) auto;
+    width: min(calc(100% - 2 * var(--layout-margin)), calc(var(--preview-room) * 16 / 9));
+    max-height: none;
+    margin-inline: auto;
+    translate: 0 -50%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .review-directory-previews > img {
     transition: none;
@@ -1121,16 +1132,43 @@ html[lang="zh-CN"] body {
   visibility: hidden;
 }
 
+.categories:has(.review-directory-previews[data-covering]) .categories__cards {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-work-review .categories__cards {
+    transition: opacity .18s ease;
+  }
+}
+
 .review-directory-projects {
   container-type: inline-size;
-  perspective: 140cqw;
-  background: #0a0d13;
+  background: #151515;
+  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
 }
 
 .review-directory-drum-card {
   position: absolute;
-  inset: 0;
+  inset: 4%;
+  border-radius: clamp(7px, .85vw, 15px);
   backface-visibility: hidden;
   transform-origin: center;
   will-change: transform;
+}
+
+.review-directory-drum-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #080a0e;
+  opacity: var(--directory-shade, 0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-directory-projects {
+    mask-image: none;
+  }
 }
