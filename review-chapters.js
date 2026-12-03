@@ -1,18 +1,83 @@
 const documentUrl = 'https://bytedance.larkoffice.com/wiki/Y2XGwribLiRegqkauonc9vqbnue';
 const documentLink = `<a class="report-document-link" href="${documentUrl}" target="_blank" rel="noopener noreferrer">查看完整述职 <span aria-hidden="true">↗</span></a>`;
 
+const covers = {
+  'creator': { title: '作者 Agent V1', line: '灵感推荐、模板诊断与创作答疑', tone: 'cyan', art: ['creator-tools'] },
+  'creator-v2': { title: '作者 Agent V2', line: '从热点选题直接进入创作', tone: 'cyan', art: ['/kexin-work-review/media/category-preview/creator-v2-still.webp'] },
+  'creator-incentives': { title: 'AI 积分返还', line: '看清收益与下一档门槛', tone: 'gold', format: 'phones', art: ['creator-rewards'] },
+  'skills': { title: 'Skill 生态', line: '从创建、发布到安装并使用', tone: 'violet', format: 'cards', art: ['skill-install', 'skill-hub', 'skill-guide'] },
+  'image-template': { title: '图模板', line: '一份创作，多种输出', tone: 'gold', format: 'phones', art: ['template-playback', 'template-multiple'] },
+  'remake': { title: '拍同款', line: '从跟拍到成片', tone: 'red', format: 'phones', art: ['remake-camera', 'remake-voice'] },
+  'autofill': { title: '基础模板', line: '让素材自动就位', tone: 'blue', format: 'phones', art: ['template-autofill'] },
+  'ai-tab': { title: 'AI Tab 发模板', line: '把生成、预览与发布接到一起', tone: 'violet', format: 'phones', art: ['ai-tab','ai-generation'] },
+  inspiration: { title: '灵感采集', line: '把网页灵感带回剪映', tone: 'green', art: ['/kexin-work-review/media/project-covers/inspiration.webp'] },
+  standards: { title: '规范', line: '把双列卡片规则讲清楚', tone: 'silver', art: ['/kexin-work-review/media/project-covers/standards.webp'] },
+  coding: { title: '自主 Coding', line: '从走查到提交修复', tone: 'mint', art: ['/kexin-work-review/media/project-covers/coding.webp'] },
+};
+
 const supply = [
   { id: 'creator', name: '作者助手 V1.0', image: 'category-preview/creator-v1', copy: '把灵感推荐、模板诊断和投稿答疑放进作者助手，让作者从手头的任务开始。' },
   { id: 'creator-interview', name: '用户访谈', copy: '访谈 3 位作者后，我们把「挑方向」和「开始做」拆成两个阶段。' },
   { id: 'creator-v2', name: '作者助手 V2.0', image: 'category-preview/creator-v2', copy: '先用热点榜单帮作者挑方向，再把参考视频、提示词和推荐模型带入创作页。' },
   { id: 'creator-incentives', name: 'AI 积分返还', image: 'author-supply/creator-incentives-figma', still: 'author-supply/creator-incentives-figma', copy: '把累计返还、当前进度和下一档门槛放在一起，让作者看清投入后的回报。' },
+  { id: 'skills', name: 'Skill 生态', image: 'category-preview/skill-second', copy: '通过技能广场支持创建、发布、分发和使用，把可复用的创作经验带进工作流。' },
 ];
 
 const creation = [
   { id: 'image-template', name: '图模板', image: 'category-preview/image-template', copy: '补齐静图和 Live 导出，让作者按作品需要选择保存方式。多张图也可以逐张调整和保存。' },
   { id: 'remake', name: '拍同款', image: 'category-preview/remake', copy: '拍完自动填回当前片段，可以接着拍下一段。只想配音时，可以关掉摄像头继续录。' },
   { id: 'autofill', name: '基础模板', image: 'category-preview/autofill', copy: '按片段要求填空位，补选时保留已选素材。填好后还可以换素材、拖动顺序或撤销。' },
+  { id: 'ai-tab', name: 'AI Tab 发模板', copy: '在同一条流程里完成选材、生成、预览和发布，把自研模板发布权限扩展到更多作者。' },
 ];
+
+const exploration = [
+  { id: 'inspiration', name: '灵感采集', copy: '把网页和 Pinterest 上收藏的素材带回剪映，用 AI 提取提示词或剧本，接着发起创作。' },
+  { id: 'standards', name: '规范', copy: '整理剪同款的双列信息规则和卡片组件，形成设计、研发与 QA 共用的验收依据。' },
+  { id: 'coding', name: '自主 Coding', copy: '对照 Figma 定位布局、标签和预览问题，辅助改码、本地编译，再与研发和 QA 推进合入。' },
+];
+
+function projectCover(id) {
+  const { title, line, tone, art, format = 'artwork' } = covers[id];
+  return `<div class="report-project-cover report-project-cover--${tone}">
+    <div class="report-project-cover__art" data-count="${art.length}" data-format="${format}" aria-hidden="true">
+      ${art.map(asset => {
+        const src = asset.startsWith('/kexin-work-review/') ? asset : `/kexin-work-review/media/project-covers/${asset}.webp`;
+        const image = `<img src="${src}" alt="" loading="lazy" decoding="async">`;
+        return format === 'phones' ? `<span class="report-project-cover__phone">${image}</span>` : image;
+      }).join('')}
+    </div>
+    <div class="report-project-cover__title"><strong>${title}</strong><span>${line}</span></div>
+  </div>`;
+}
+
+export function directoryArrival(pick) {
+  const t = Math.min(1, Math.max(0, (pick + .30) / .96));
+  return t * t * (3 - 2 * t);
+}
+
+const directoryCovers = [...supply, ...creation].flatMap(({ id }) => covers[id] ? [id] : []);
+
+const directoryCoverMarkup = directoryCovers.map(id => projectCover(id));
+const drumStep = .97;
+const drumRadius = .5 / Math.tan(drumStep / 2);
+
+export function projectDirectoryFrames(progress, reducedMotion) {
+  const last = directoryCoverMarkup.length - 1;
+  const position = Math.min(last, Math.max(0, progress * directoryCoverMarkup.length - .5));
+  const current = Math.round(position);
+  return directoryCoverMarkup.flatMap((html, index) => {
+    const offset = index - position;
+    if (Math.abs(offset) > (reducedMotion ? 1 : 1.55) || (reducedMotion && index !== current)) return [];
+    const angle = reducedMotion ? 0 : offset * drumStep;
+    return [{
+      index, html, active: index === current,
+      style: {
+        zIndex: 10 - Math.round(Math.abs(offset) * 5),
+        transform: `translateY(${Math.sin(angle) * drumRadius * 100}%) translateZ(${(Math.cos(angle) - 1) * drumRadius * 56.25}cqw) rotateX(${-angle}rad)`,
+      },
+    }];
+  });
+}
 
 function artwork(path, alt, still = `${path}-still`) {
   return `<img src="/kexin-work-review/media/${still}.webp" data-motion="/kexin-work-review/media/${path}.webp" alt="${alt}" decoding="async">`;
@@ -32,12 +97,13 @@ function divider(first, second) {
 function projectDeck(id, title, cases) {
   return `<section class="report-deck report-deck--${id}" aria-labelledby="${id}-title">
     <div class="report-deck__track">
-      ${cases.map(({ id }) => `<div id="${id}" class="report-deck__marker"></div>`).join('')}
+      ${cases.map(({ id }) => `<div id="${id}" class="report-deck__marker"${covers[id] ? ' data-has-cover' : ''}></div>`).join('')}
     </div>
     <div class="report-deck__stage">
       <div class="report-spread__media">
-        ${cases.map(({ name, image, still }, index) => `<figure class="report-deck__figure"${index ? ' hidden' : ''}>
-          ${image ? artwork(image, `${name}的项目演示`, still) : `
+        ${cases.map(({ id, name, image, still }, index) => `<figure data-project="${id}" class="report-deck__figure"${index ? ' hidden' : ''}>
+          ${covers[id] && image ? projectCover(id) + `<div class="report-project-detail" inert>${artwork(image, `${name}的项目演示`, still)}</div>` :
+            covers[id] ? projectCover(id) : image ? artwork(image, `${name}的项目演示`, still) : `
             <div class="report-interview" aria-label="访谈发现">
               <p><strong>挑方向</strong><span>先看什么在热、哪个适合自己做。</span></p>
               <p><strong>开始做</strong><span>参考视频、提示词和模型要跟着带进创作页。</span></p>
@@ -153,7 +219,17 @@ function connectScrollMotion(root, preference) {
       if (deck.current !== current) selectCase(deck, current, animate);
       const next = positions[current + 1];
       const length = next == null ? height * .65 : next - positions[current];
-      const progress = deck.hovered === null ? clamp((switchLine - positions[current]) / Math.max(1, length)) : 1;
+      const progress = deck.hovered === null ? clamp((switchLine - positions[current]) / Math.max(1, length)) : 0;
+      const onCover = Boolean(covers[deck.markers[current].id]) && progress < .39;
+      const figure = deck.figures[current];
+      const detail = figure.querySelector('.report-project-detail');
+      if (detail) {
+        figure.classList.toggle('is-detail', !onCover);
+        if (detail.hasAttribute('inert') !== onCover) {
+          detail.toggleAttribute('inert', onCover);
+          root.dispatchEvent(new Event('review-detail-change'));
+        }
+      }
       deck.links[current].parentElement.style.setProperty('--case-progress', `${progress * 100}%`);
     }
   }
@@ -198,6 +274,7 @@ export function initReviewChapters(root) {
     divider('再把创作产能提起来', '把选材、制作和交付接顺') +
     projectDeck('production', '提产能', creation) +
     spread('exploration', '主动探索', '项目之外，我也参与了灵感采集插件、双列卡片规则和设计到代码的探索。', artwork('character/exploration-hd', '横向支持：业务之外也能搭把手')) +
+    projectDeck('exploration-projects', '主动探索', exploration) +
     closing();
 
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -212,9 +289,11 @@ export function initReviewChapters(root) {
     updateMotion();
   }, { threshold: .1 });
 
+  root.addEventListener('review-detail-change', updateMotion);
+
   function updateMotion() {
     images.forEach(image => {
-      const src = !preference.matches && visible.has(image) ? image.dataset.motion : image.dataset.still;
+      const src = !preference.matches && visible.has(image) && !image.closest('[inert]') ? image.dataset.motion : image.dataset.still;
       if (image.getAttribute('src') !== src) image.src = src;
     });
   }

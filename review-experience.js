@@ -1,4 +1,4 @@
-import { initReviewChapters } from './review-chapters.js?v=0461c1db75b1';
+import { initReviewChapters } from './review-chapters.js';
 
 document.documentElement.classList.add('is-work-review');
 document.body.id = 'top';
@@ -75,11 +75,10 @@ reducedMotion.addEventListener('change', (event) => {
 const legacyLinks = new Map([
   ['pricing', 'review-chapters'],
   ['contact', 'next'],
-  ['skills', 'creator'],
 ]);
 const reportDestinations = new Set([
-  'top', 'library', 'personal-intro', 'review-chapters', 'ecosystem', 'ecosystem-cycle', 'creator', 'creator-interview', 'creator-v2', 'creator-incentives', 'image-template',
-  'remake', 'autofill', 'exploration', 'next', 'thanks',
+  'top', 'library', 'personal-intro', 'directory', 'review-chapters', 'ecosystem', 'ecosystem-cycle', 'creator', 'creator-interview', 'creator-v2', 'creator-incentives', 'skills', 'image-template',
+  'remake', 'autofill', 'ai-tab', 'exploration', 'inspiration', 'standards', 'coding', 'next', 'thanks',
 ]);
 
 function resolveDestination(hash) {
@@ -94,7 +93,7 @@ function showChapter(id, animate) {
   const behavior = animate && !reduceMotion ? 'smooth' : 'instant';
   const scrollToChapter = () => chapter.scrollIntoView({ behavior, block: 'start' });
 
-  if ((id === 'library' || id === 'personal-intro') && animate) {
+  if (id === 'directory' || ((id === 'library' || id === 'personal-intro') && animate)) {
     // This section lives in the pinned story and uses its measured scroll anchor.
     import('./_nuxt/CeRC1V7Q.js').then(({ N: scrollToStoryAnchor }) => {
       requestAnimationFrame(() => {
