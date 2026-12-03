@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="lens" x="-25%" y="-75%" width="150%" height="250%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".005 .012" numOctaves="1" seed="8" result="curve"/>
+    <feDisplacementMap in="SourceGraphic" in2="curve" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>

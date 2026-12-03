@@ -1,0 +1,8 @@
+{
+  "name": "刘可馨 · 转正述职",
+  "short_name": "KEXIN",
+  "icons": [{"src": "/kexin-work-review/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
+  "theme_color": "#1c1c1c",
+  "background_color": "#1c1c1c",
+  "display": "browser"
+}
