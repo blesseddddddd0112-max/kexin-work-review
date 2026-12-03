@@ -1144,17 +1144,32 @@ html[lang="zh-CN"] body {
 
 .review-directory-projects {
   container-type: inline-size;
-  background: #151515;
-  mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.review-directory-previews:has(.review-directory-projects) {
+  background: transparent;
 }
 
 .review-directory-drum-card {
   position: absolute;
-  inset: 4%;
+  top: 58%;
+  left: 50%;
+  width: 44%;
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
   border-radius: clamp(7px, .85vw, 15px);
   backface-visibility: hidden;
   transform-origin: center;
   will-change: transform;
+}
+
+.review-directory-drum-card .report-project-cover__title strong {
+  font-size: clamp(.75rem, 7cqw, 3.7rem);
+}
+
+.review-directory-drum-card .report-project-cover__title span {
+  font-size: clamp(.5rem, 2.9cqw, 1.2rem);
 }
 
 .review-directory-drum-card::after {
@@ -1170,5 +1185,11 @@ html[lang="zh-CN"] body {
 @media (prefers-reduced-motion: reduce) {
   .review-directory-projects {
     mask-image: none;
+  }
+
+  .review-directory-drum-card {
+    inset: 4%;
+    width: auto;
+    translate: none;
   }
 }

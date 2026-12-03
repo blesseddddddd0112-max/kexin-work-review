@@ -58,8 +58,8 @@ export function directoryArrival(pick) {
 const directoryCovers = [...supply, ...creation].flatMap(({ id }) => covers[id] ? [id] : []);
 
 const directoryCoverMarkup = directoryCovers.map(id => projectCover(id));
-const drumStep = 1.12;
-const drumRadius = .52 / Math.tan(drumStep / 2);
+const arcStep = .53;
+const arcEdge = 2.65;
 const directoryEase = value => {
   const t = Math.min(1, Math.max(0, value));
   return t * t * (3 - 2 * t);
@@ -72,25 +72,28 @@ export function directoryProjectOpacity(pick, reducedMotion) {
 
 export function projectDirectoryFrames(progress, reducedMotion) {
   const last = directoryCoverMarkup.length - 1;
-  const travel = Math.min(last, Math.max(0, progress * directoryCoverMarkup.length - .5));
-  const stop = Math.floor(travel);
-  const fraction = travel - stop;
-  // Keep moving with the wheel, but spend more of each interval facing the reader.
-  const position = stop + .28 * fraction + .72 * directoryEase(fraction);
+  const position = Math.min(last, Math.max(0, progress * directoryCoverMarkup.length - .5));
   const current = Math.round(position);
   return directoryCoverMarkup.flatMap((html, index) => {
     const offset = index - position;
     const distance = Math.abs(offset);
-    if (reducedMotion ? index !== current : distance > Math.PI / (2 * drumStep)) return [];
-    const angle = reducedMotion ? 0 : offset * drumStep;
-    const away = reducedMotion ? 0 : directoryEase(distance);
+    if (reducedMotion) return index === current ? [{ index, html, active: true, style: { transform: 'none' } }] : [];
+    if (distance >= arcEdge) return [];
+
+    // Every cover moves on the same front arc. The far ends rise into the background.
+    const angle = offset * arcStep;
+    const facing = Math.cos(angle);
+    const depth = 1 - facing;
+    const x = Math.sin(angle) * (64 + 17 * facing ** 4);
+    const y = depth * -43;
+    const z = depth * -66;
     return [{
       index, html, active: index === current,
       style: {
         zIndex: 100 - Math.round(distance * 50),
-        '--directory-shade': away * .54,
-        opacity: reducedMotion ? 1 : 1 - directoryEase((distance - .95) / .45),
-        transform: reducedMotion ? 'none' : `perspective(88cqw) translateY(${Math.sin(angle) * drumRadius * 100}%) translateZ(${(Math.cos(angle) - 1) * drumRadius * 51.75}cqw) rotateX(${-angle}rad)`,
+        '--directory-shade': depth * .28,
+        opacity: 1 - directoryEase((distance - 1.85) / (arcEdge - 1.85)),
+        transform: `perspective(108cqw) translate3d(${x}cqw, ${y}cqw, ${z}cqw) rotateY(${angle * .78}rad) rotateZ(${-angle * .24}rad)`,
       },
     }];
   });
