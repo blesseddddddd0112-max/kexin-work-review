@@ -41,7 +41,7 @@ function projectCover(id) {
   return `<div class="report-project-cover report-project-cover--${tone}">
     <div class="report-project-cover__art" data-count="${art.length}" data-format="${format}" aria-hidden="true">
       ${art.map(asset => {
-        const src = asset.startsWith('/kexin-work-review/') ? asset : `/kexin-work-review/media/project-covers/${asset}.webp`;
+        const src = asset.startsWith('/') ? asset : `/kexin-work-review/media/project-covers/${asset}.webp`;
         const image = `<img src="${src}" alt="" loading="lazy" decoding="async">`;
         return format === 'phones' ? `<span class="report-project-cover__phone">${image}</span>` : image;
       }).join('')}
