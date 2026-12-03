@@ -17,9 +17,9 @@ const covers = {
 
 const supply = [
   { id: 'creator', name: '作者助手 V1.0', image: 'category-preview/creator-v1', copy: '把灵感推荐、模板诊断和投稿答疑放进作者助手，让作者从手头的任务开始。' },
-  { id: 'creator-interview', name: '用户访谈', copy: '访谈 3 位作者后，我们把「挑方向」和「开始做」拆成两个阶段。' },
+  { id: 'creator-interview', name: '用户访谈', image: 'author-supply/creator-interview', copy: '访谈 3 位作者后，我们把「挑方向」和「开始做」拆成两个阶段。' },
   { id: 'creator-v2', name: '作者助手 V2.0', image: 'category-preview/creator-v2', copy: '先用热点榜单帮作者挑方向，再把参考视频、提示词和推荐模型带入创作页。' },
-  { id: 'creator-incentives', name: 'AI 积分返还', image: 'author-supply/creator-incentives-figma', still: 'author-supply/creator-incentives-figma', copy: '把累计返还、当前进度和下一档门槛放在一起，让作者看清投入后的回报。' },
+  { id: 'creator-incentives', name: 'AI 积分返还', image: 'author-supply/creator-incentives-motion', still: 'author-supply/creator-incentives-figma', copy: '把累计返还、当前进度和下一档门槛放在一起，让作者看清投入后的回报。' },
   { id: 'skills', name: 'Skill 生态', image: 'category-preview/skill-second', copy: '通过技能广场支持创建、发布、分发和使用，把可复用的创作经验带进工作流。' },
 ];
 
@@ -94,20 +94,21 @@ function divider(first, second) {
   return `<section class="report-divider"><h2><span>→ ${first}</span><span>${second}</span></h2></section>`;
 }
 
-function projectDeck(id, title, cases) {
+function projectPreview({ id, name, image, still }, showCovers) {
+  const detail = image ? artwork(image, `${name}的项目演示`, still) : '';
+  if (!showCovers || !covers[id]) return detail;
+  return projectCover(id) + (detail ? `<div class="report-project-detail" inert>${detail}</div>` : '');
+}
+
+function projectDeck(id, title, cases, { showCovers = true } = {}) {
   return `<section class="report-deck report-deck--${id}" aria-labelledby="${id}-title">
     <div class="report-deck__track">
-      ${cases.map(({ id }) => `<div id="${id}" class="report-deck__marker"${covers[id] ? ' data-has-cover' : ''}></div>`).join('')}
+      ${cases.map(({ id }) => `<div id="${id}" class="report-deck__marker"${showCovers && covers[id] ? ' data-has-cover' : ''}></div>`).join('')}
     </div>
     <div class="report-deck__stage">
       <div class="report-spread__media">
-        ${cases.map(({ id, name, image, still }, index) => `<figure data-project="${id}" class="report-deck__figure"${index ? ' hidden' : ''}>
-          ${covers[id] && image ? projectCover(id) + `<div class="report-project-detail" inert>${artwork(image, `${name}的项目演示`, still)}</div>` :
-            covers[id] ? projectCover(id) : image ? artwork(image, `${name}的项目演示`, still) : `
-            <div class="report-interview" aria-label="访谈发现">
-              <p><strong>挑方向</strong><span>先看什么在热、哪个适合自己做。</span></p>
-              <p><strong>开始做</strong><span>参考视频、提示词和模型要跟着带进创作页。</span></p>
-            </div>`}
+        ${cases.map((project, index) => `<figure data-project="${project.id}" class="report-deck__figure"${index ? ' hidden' : ''}>
+          ${projectPreview(project, showCovers)}
         </figure>`).join('')}
       </div>
       <div class="report-spread__copy">
@@ -220,10 +221,10 @@ function connectScrollMotion(root, preference) {
       const next = positions[current + 1];
       const length = next == null ? height * .65 : next - positions[current];
       const progress = deck.hovered === null ? clamp((switchLine - positions[current]) / Math.max(1, length)) : 0;
-      const onCover = Boolean(covers[deck.markers[current].id]) && progress < .39;
       const figure = deck.figures[current];
       const detail = figure.querySelector('.report-project-detail');
       if (detail) {
+        const onCover = progress < .39;
         figure.classList.toggle('is-detail', !onCover);
         if (detail.hasAttribute('inert') !== onCover) {
           detail.toggleAttribute('inert', onCover);
@@ -270,7 +271,7 @@ export function initReviewChapters(root) {
     spread('ecosystem', '刚接手生态时，我有点困惑', '剪映生态的需求多而碎，链路也长。从作者生产到用户创作，每一环都很重要。', artwork('character/ecosystem-concern', '小女孩扶额，表达刚接手生态时的困惑')) +
     spread('ecosystem-cycle', '供给与产能，怎样转起来？', '作者产出模板，平台分发给用户。用户使用和投稿，给作者带回反馈和收益。', '<img src="/kexin-work-review/customization/ecosystem-cycle.png" alt="作者、模板、平台与用户之间的供给和产能循环">') +
     divider('先从提供给出发', '提供源源不断的水源') +
-    projectDeck('supply', '提供给', supply) +
+    projectDeck('supply', '提供给', supply, { showCovers: false }) +
     divider('再把创作产能提起来', '把选材、制作和交付接顺') +
     projectDeck('production', '提产能', creation) +
     spread('exploration', '主动探索', '项目之外，我也参与了灵感采集插件、双列卡片规则和设计到代码的探索。', artwork('character/exploration-hd', '横向支持：业务之外也能搭把手')) +

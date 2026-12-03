@@ -655,27 +655,6 @@ html[lang="zh-CN"] body {
   font-size: .9rem;
 }
 
-.report-interview {
-  display: grid;
-  gap: 1.2rem;
-  padding: clamp(1.25rem, 4vw, 4rem);
-  border: 1px solid #414643;
-  border-radius: clamp(.6rem, 1vw, 1.2rem);
-  background: #232724;
-}
-
-.report-interview p {
-  display: grid;
-  gap: .4rem;
-  margin: 0;
-  color: #cdd3ce;
-}
-
-.report-interview strong {
-  color: var(--review-ink);
-  font-size: clamp(1.2rem, 2.5vw, 2.5rem);
-}
-
 @media (max-width: 760px) {
   .report-story .report-spread,
   .report-story .report-deck__stage {
@@ -847,27 +826,6 @@ html[lang="zh-CN"] body {
 
 .report-deck--supply .report-deck__progress li:has([aria-current]) {
   background: #292929;
-}
-
-.report-deck--supply .report-interview {
-  width: min(100%, 33rem);
-  margin-inline: auto;
-  gap: clamp(.6rem, 2svh, 1.15rem);
-  border: 0;
-  padding: 0;
-  background: transparent;
-}
-
-.report-deck--supply .report-interview p {
-  padding: clamp(.65rem, 1.8vw, 1.2rem) clamp(.8rem, 2vw, 1.6rem);
-  border: 1px solid #444;
-  border-radius: .85rem;
-  background: #292929;
-  box-shadow: 0 .6rem 1.6rem #0004;
-}
-
-.report-deck--supply .report-interview strong {
-  font-size: clamp(1rem, 2.1vw, 1.7rem);
 }
 
 @media (max-width: 760px) {
